@@ -1,0 +1,20 @@
+/* Same look as the server's website (node/game/web.js), so the two read as one site. */
+body{margin:0;background:#151617;color:#ECECEC;font:15px/1.55 Tahoma,Verdana,sans-serif}
+.wrap{position:relative;max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px);animation:down 8s linear infinite}
+.ruler{height:8px;margin:6px 0 4px;background:repeating-linear-gradient(to right,#55585A 0,#55585A 1px,transparent 1px,transparent 10px);animation:down 2s linear infinite}
+@keyframes down{from{background-position:0 0}to{background-position:0 40px}}
+@media (prefers-reduced-motion:reduce){.scan,.ruler{animation:none}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #55585A;padding-bottom:8px}
+.logo{font:bold 22px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#E4E4E4;text-decoration:none}.logo b{color:#F2B01E}
+.nav a{margin-left:14px}
+a{color:#F2B01E}
+h1{font:bold 18px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#C9CBCC;margin:18px 0 10px}
+h2{font:bold 15px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F2B01E;margin:0 0 8px}
+.box{background:#262728;border:1px solid #55585A;padding:14px 16px;margin:0 0 14px}
+.step{display:inline-block;min-width:24px;text-align:center;margin-right:6px;border:1px solid #F2B01E;color:#F2B01E;font:bold 13px Arial,sans-serif}
+code,pre{font:13px Consolas,"Courier New",monospace;background:#151617;border:1px solid #303132}
+code{padding:1px 5px}pre{padding:10px;overflow-x:auto}
+.muted{color:#A3A6A8}.warn{border-left:3px solid #E8912D}.tag{color:#E8912D;font-weight:bold}
+ul,ol{padding-left:22px}li{margin:3px 0}
+footer{margin-top:24px;border-top:1px solid #303132;padding-top:10px;font-size:12px;color:#A3A6A8}

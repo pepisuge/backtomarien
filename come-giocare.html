@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come giocare - Back to Marien</title>
+<meta name="description" content="Guida per i tester della closed beta di Back to Marien: Tailscale, file hosts, registrazione e primo accesso.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="scan"></div><div class="wrap">
+<div class="top"><a href="./" class="logo">Back to <b>Marien</b></a>
+<span class="nav"><a href="./">Home</a><a href="come-giocare.html">Come giocare</a></span></div>
+<div class="ruler"></div>
+
+<h1>Come giocare (closed beta)</h1>
+<div class="box">
+<p>Durante la beta il server si raggiunge solo da una rete privata cifrata, <b>Tailscale</b>: è gratuita e non apre porte
+sul tuo PC né sul server. Ti servono:</p>
+<ul>
+<li>un PC Windows 10 o 11;</li>
+<li>la tua copia del client <b>Chapter 1, client 22 (20081102)</b> (qui non viene distribuito: cerca quella build);</li>
+<li>il <b>link di invito</b> e l'<b>indirizzo del server</b> (tipo <code>100.x.y.z</code>), che lo staff ti manda in privato.</li>
+</ul>
+<p class="muted">Tempo: circa 10 minuti, da fare una volta sola.</p>
+</div>
+
+<div class="box">
+<h2><span class="step">1</span>Installa Tailscale</h2>
+<ol>
+<li>Scarica Tailscale per Windows da <a href="https://tailscale.com/download/windows" rel="noopener">tailscale.com/download/windows</a> e installalo.</li>
+<li>Accedi con un account Google, Microsoft, GitHub o Apple: Tailscale crea il tuo account gratuito al primo accesso.</li>
+<li>Controlla l'icona di Tailscale vicino all'orologio: deve risultare <b>Connected</b>.</li>
+</ol>
+</div>
+
+<div class="box">
+<h2><span class="step">2</span>Accetta l'invito al server</h2>
+<ol>
+<li>Apri il link di invito che ti ha mandato lo staff e accetta, con lo stesso account del passo 1.</li>
+<li>Nel menu di Tailscale, alla voce dei dispositivi, compare il server di Back to Marien. Vedi solo quello: gli altri tester e i
+dispositivi dello staff non sono visibili, e nessuno vede il tuo PC.</li>
+</ol>
+<p class="muted">Il link è personale: non condividerlo. Se ti serve per un amico, chiedi un invito allo staff.</p>
+</div>
+
+<div class="box">
+<h2><span class="step">3</span>Indirizza il gioco al server (file hosts)</h2>
+<p>Il client cerca sempre <code>login.warrock.net</code>: con una riga nel file <b>hosts</b> lo mandi al nostro server.</p>
+<ol>
+<li>Apri il menu Start, cerca <b>Blocco note</b>, tasto destro, <b>Esegui come amministratore</b>.</li>
+<li>File, Apri, e incolla questo percorso (scegli "Tutti i file" in basso a destra):
+<pre>C:\Windows\System32\drivers\etc\hosts</pre></li>
+<li>Aggiungi in fondo una riga con l'indirizzo del server ricevuto dallo staff, per esempio:
+<pre>100.x.y.z    login.warrock.net</pre></li>
+<li>Salva (Ctrl+S). Il file deve chiamarsi <code>hosts</code>, senza <code>.txt</code>.</li>
+</ol>
+</div>
+
+<div class="box">
+<h2><span class="step">4</span>Crea il tuo account</h2>
+<p>Con Tailscale connesso, apri nel browser <code>http://100.x.y.z:8080/register</code> (con l'indirizzo del server) e registrati:
+nome utente, nickname di gioco e una password da <b>8 a 16 caratteri</b>.</p>
+<p class="warn" style="padding-left:8px"><span class="tag">Importante:</span> il client del 2008 invia la password al server
+senza una vera cifratura. Usa una password <b>nuova</b>, che non usi da nessun'altra parte.</p>
+<p>Dallo stesso sito, dopo il login, gestisci il tuo clan, il suo emblema e le clan war.</p>
+</div>
+
+<div class="box">
+<h2><span class="step">5</span>Gioca</h2>
+<ol>
+<li>Avvia il client 22 come al solito ed entra con l'account appena creato.</li>
+<li>Nella lista dei server scegli <b>Back to Marien</b>.</li>
+</ol>
+<p>Ogni volta che vuoi giocare basta che Tailscale sia connesso: il file hosts resta com'è.</p>
+</div>
+
+<div class="box">
+<h2>Problemi?</h2>
+<ul>
+<li><b>Il login non risponde:</b> controlla che Tailscale sia <b>Connected</b>. Poi apri il Prompt dei comandi e scrivi
+<code>ping 100.x.y.z</code>: se non risponde, rifai il passo 2.</li>
+<li><b>Entri nel server ufficiale o in nessun server:</b> il file hosts non è stato salvato (Blocco note non era come amministratore)
+o si chiama <code>hosts.txt</code>. Rifai il passo 3.</li>
+<li><b>Lag o scatti:</b> nel Prompt dei comandi scrivi <code>tailscale ping 100.x.y.z</code>. Se la risposta dice
+<code>via DERP</code>, il collegamento passa da un relay: prova un'altra rete, oppure dillo allo staff.</li>
+<li><b>L'antivirus blocca il gioco:</b> aggiungi la cartella del client alle eccezioni.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>Per smettere</h2>
+<p>Togli la riga <code>login.warrock.net</code> dal file hosts e, se vuoi, disinstalla Tailscale. Per cancellare l'account di gioco,
+scrivi allo staff.</p>
+</div>
+
+<footer>Server privato amatoriale, gratuito. Non affiliato, approvato o collegato ai proprietari di WarRock o ai suoi editori:
+i marchi appartengono ai rispettivi titolari. Qui non si distribuiscono client, asset o file del gioco: serve una tua copia del client.</footer>
+</div></body>
+</html>
