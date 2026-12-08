@@ -19,6 +19,27 @@
 <p>Partite CQC, Urban Ops e Battle Group, veicoli e artiglieria, Conquest, clan e clan war.</p>
 </div>
 
+<div class="box" id="status" data-url="https://beppe.tail24185.ts.net/status">
+<h2>Server</h2>
+<p><span id="st-dot">&#9679;</span> <b id="st-text">Controllo in corso...</b> <span class="muted" id="st-players"></span></p>
+</div>
+<script>
+// Reads the game server's public /status (exposed with Tailscale Funnel); set data-url above to its https address.
+(async () => {
+  const box = document.getElementById('status'), url = box.dataset.url;
+  const show = (on, txt, players) => {
+    document.getElementById('st-dot').style.color = on ? '#7BC86C' : '#E5533D';
+    document.getElementById('st-text').textContent = txt;
+    document.getElementById('st-players').textContent = players;
+  };
+  if (!url) return box.remove();
+  try {
+    const st = await (await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) })).json();
+    show(st.online, st.online ? 'Online' : 'Manutenzione', st.online ? `${st.players} in gioco` : '');
+  } catch { show(false, 'Offline', ''); }
+})();
+</script>
+
 <div class="box warn">
 <h2>Stato: closed beta</h2>
 <p>Il server è in prova con un gruppo di tester <b>su invito</b>. Si entra con una rete privata (Tailscale): niente porte aperte,
